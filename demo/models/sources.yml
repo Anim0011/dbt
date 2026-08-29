@@ -1,0 +1,17 @@
+sources:
+  - name: airbnb
+    schema: raw
+    tables:
+      - name: listings
+        identifier: raw_listings
+
+      - name: hosts
+        identifier: raw_hosts
+
+      - name: reviews
+        identifier: raw_reviews
+        config:
+          loaded_at_field: date
+          freshness:
+            warn_after: {count: 1, period: hour} #if last record older than 1 hr just warn, exitcode will be 0
+            error_after: {count: 24, period: hour} #if last record older than 24 hr FAIL PIPELINE, exitcode will be 1
